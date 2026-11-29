@@ -6108,7 +6108,7 @@ export default function Dashboard() {
                           <td className="px-3 py-2.5 text-right text-violet-600">{fmtNum(engCP)}</td>
                           <td className="px-3 py-2.5 text-right text-teal-600">{fmtNum(engCE)}</td>
                           <td className="px-3 py-2.5 text-right text-green-600 font-semibold">{fmtNum(engTotal)}</td>
-                          <td className="px-3 py-2.5 text-right text-amber-700 font-semibold">{fmtNum(rowProjects.reduce((sum, p) => sum + (p.montantExtrait || 0), 0))}</td>
+                          <td className="px-3 py-2.5 text-right text-amber-700 font-semibold">{fmtNum(entityProjects.reduce((sum, p) => sum + (p.montantExtrait || 0), 0))}</td>
                           <td className="px-3 py-2.5">
                             <div className="flex items-center gap-2">
                               <div className="flex-1 h-2 bg-slate-100 rounded-full overflow-hidden">

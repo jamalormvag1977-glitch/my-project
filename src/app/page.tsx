@@ -2097,6 +2097,7 @@ export default function Dashboard() {
                             <th className="px-4 py-3 text-center">Taux</th>
                             <th className="px-4 py-3 text-left">Date Jugement</th>
                             <th className="px-4 py-3 text-left">Attributaire</th>
+                            <th className="px-4 py-3 text-right">Montant extrait</th>
                             <th className="px-4 py-3 text-left">N° Marché</th>
                             <th className="px-4 py-3 text-center">Statut</th>
                             <th className="px-4 py-3 text-center">Détail</th>
@@ -2224,6 +2225,7 @@ export default function Dashboard() {
                                     <span className="text-slate-300">—</span>
                                   )}
                                 </td>
+                                <td className="px-4 py-3 text-right font-semibold text-amber-700 whitespace-nowrap">{ppmMatch?.montantExtrait ? fmtM(ppmMatch.montantExtrait) : '—'}</td>
                                 <td className="px-4 py-3">
                                   {ppmMatch?.numMarche ? (
                                     <Badge className="bg-cyan-100 text-cyan-700 border-0 text-[10px] font-mono">{ppmMatch.numMarche}</Badge>
@@ -3990,6 +3992,7 @@ export default function Dashboard() {
                             <th className="px-3 py-2.5 text-left font-semibold text-slate-600">N° AO</th>
                             <th className="px-3 py-2.5 text-left font-semibold text-slate-600">Objet</th>
                             <th className="px-3 py-2.5 text-left font-semibold text-slate-600">Entité</th>
+                            <th className="px-3 py-2.5 text-right font-semibold text-slate-600">Montant extrait</th>
                             <th className="px-3 py-2.5 text-center font-semibold text-slate-600">Ouv.→Jugé</th>
                             <th className="px-3 py-2.5 text-center font-semibold text-slate-600">Jugé→Eng.</th>
                             <th className="px-3 py-2.5 text-center font-semibold text-slate-600">Ouv.→Eng.</th>
@@ -4005,6 +4008,7 @@ export default function Dashboard() {
                                 <td className="px-3 py-2 font-semibold text-indigo-600">{p.numAO ?? p.id}</td>
                                 <td className="px-3 py-2 text-slate-700 max-w-[250px]">{p.objet}</td>
                                 <td className="px-3 py-2 text-slate-600">{p.entite}</td>
+                                <td className="px-3 py-2 text-right font-semibold text-amber-700 whitespace-nowrap">{p.montantExtrait ? fmtM(p.montantExtrait) : '—'}</td>
                                 <td className={`px-3 py-2 text-center font-bold ${dOJ != null ? (dOJ > 90 ? 'text-red-600' : dOJ > 60 ? 'text-amber-600' : 'text-green-600') : 'text-slate-300'}`}>{dOJ ?? '—'}</td>
                                 <td className={`px-3 py-2 text-center font-bold ${dJE != null ? (dJE > 60 ? 'text-red-600' : dJE > 30 ? 'text-amber-600' : 'text-green-600') : 'text-slate-300'}`}>{dJE ?? '—'}</td>
                                 <td className={`px-3 py-2 text-center font-bold ${dOE != null ? (dOE > 120 ? 'text-red-600' : dOE > 90 ? 'text-amber-600' : 'text-green-600') : 'text-slate-300'}`}>{dOE ?? '—'}</td>
@@ -4295,6 +4299,7 @@ export default function Dashboard() {
                             <th className="px-3 py-2.5 text-right font-semibold text-slate-600">Budget CE</th>
                             <th className="px-3 py-2.5 text-right font-semibold text-slate-600">Estimation</th>
                             <th className="px-3 py-2.5 text-right font-semibold text-slate-600">Engagement</th>
+                            <th className="px-3 py-2.5 text-right font-semibold text-slate-600">Montant extrait</th>
                             <th className="px-3 py-2.5 text-center font-semibold text-slate-600">Taux</th>
                             <th className="px-3 py-2.5 text-right font-semibold text-slate-600">Reste à engager</th>
                           </tr>
@@ -4315,6 +4320,7 @@ export default function Dashboard() {
                                 <td className="px-3 py-2.5 text-right text-slate-600">{fmtNum(d.ce)}</td>
                                 <td className="px-3 py-2.5 text-right font-medium text-blue-600">{fmtNum(d.estimation)}</td>
                                 <td className="px-3 py-2.5 text-right font-medium text-green-600">{fmtNum(d.engagement)}</td>
+                                <td className="px-3 py-2.5 text-right font-semibold text-amber-700">{fmtNum(d.montantExtrait)}</td>
                                 <td className="px-3 py-2.5 text-center">
                                   <div className="flex items-center justify-center gap-1.5">
                                     <div className="w-12 h-1.5 bg-slate-100 rounded-full overflow-hidden">

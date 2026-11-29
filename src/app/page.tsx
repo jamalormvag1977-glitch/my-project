@@ -998,9 +998,9 @@ export default function Dashboard() {
   const aoRestantsEngCP = filtered.filter(aoRestantsFilter).reduce((s, p) => s + (p.engagementCP || 0), 0);
   const aoRestantsEngCE = filtered.filter(aoRestantsFilter).reduce((s, p) => s + (p.engagementCE || 0), 0);
   // Programme budget aggregation
-  const filteredProgrammeBudget: Record<string, { cp: number; ce: number; estimation: number; engagement: number; count: number }> = {};
+  const filteredProgrammeBudget: Record<string, { cp: number; ce: number; estimation: number; engagement: number; montantExtrait: number; count: number }> = {};
   filtered.forEach(p => {
-    if (!filteredProgrammeBudget[p.programme]) filteredProgrammeBudget[p.programme] = { cp: 0, ce: 0, estimation: 0, engagement: 0, count: 0 };
+    if (!filteredProgrammeBudget[p.programme]) filteredProgrammeBudget[p.programme] = { cp: 0, ce: 0, estimation: 0, engagement: 0, montantExtrait: 0, count: 0 };
     filteredProgrammeBudget[p.programme].cp += p.cp || 0;
     filteredProgrammeBudget[p.programme].ce += p.ce || 0;
     filteredProgrammeBudget[p.programme].estimation += p.estimationAdmin || 0;
@@ -1016,58 +1016,64 @@ export default function Dashboard() {
     count: d.count,
   }));
   const filteredStatusCount: Record<string, number> = {};
-  const filteredStatusBudget: Record<string, { estimation: number; engagement: number }> = {};
+  const filteredStatusBudget: Record<string, { estimation: number; engagement: number; montantExtrait: number }> = {};
   filtered.forEach(p => {
     filteredStatusCount[p.situationAvancement] = (filteredStatusCount[p.situationAvancement] || 0) + 1;
-    if (!filteredStatusBudget[p.situationAvancement]) filteredStatusBudget[p.situationAvancement] = { estimation: 0, engagement: 0 };
+    if (!filteredStatusBudget[p.situationAvancement]) filteredStatusBudget[p.situationAvancement] = { estimation: 0, engagement: 0, montantExtrait: 0 };
     filteredStatusBudget[p.situationAvancement].estimation += p.estimationAdmin || 0;
     filteredStatusBudget[p.situationAvancement].engagement += p.montantEngagement || 0;
+    filteredStatusBudget[p.situationAvancement].montantExtrait += p.montantExtrait || 0;
   });
-  const filteredEntityBudget: Record<string, { cp: number; ce: number; estimation: number; engagement: number; count: number }> = {};
+  const filteredEntityBudget: Record<string, { cp: number; ce: number; estimation: number; engagement: number; montantExtrait: number; count: number }> = {};
   filtered.forEach(p => {
-    if (!filteredEntityBudget[p.entite]) filteredEntityBudget[p.entite] = { cp: 0, ce: 0, estimation: 0, engagement: 0, count: 0 };
+    if (!filteredEntityBudget[p.entite]) filteredEntityBudget[p.entite] = { cp: 0, ce: 0, estimation: 0, engagement: 0, montantExtrait: 0, count: 0 };
     filteredEntityBudget[p.entite].cp += p.cp || 0;
     filteredEntityBudget[p.entite].ce += p.ce || 0;
     filteredEntityBudget[p.entite].estimation += p.estimationAdmin || 0;
     filteredEntityBudget[p.entite].engagement += p.montantEngagement || 0;
+    filteredEntityBudget[p.entite].montantExtrait += p.montantExtrait || 0;
     filteredEntityBudget[p.entite].count += 1;
   });
-  const filteredNatureBudget: Record<string, { cp: number; ce: number; estimation: number; engagement: number; count: number }> = {};
+  const filteredNatureBudget: Record<string, { cp: number; ce: number; estimation: number; engagement: number; montantExtrait: number; count: number }> = {};
   filtered.forEach(p => {
-    if (!filteredNatureBudget[p.natureBudget]) filteredNatureBudget[p.natureBudget] = { cp: 0, ce: 0, estimation: 0, engagement: 0, count: 0 };
+    if (!filteredNatureBudget[p.natureBudget]) filteredNatureBudget[p.natureBudget] = { cp: 0, ce: 0, estimation: 0, engagement: 0, montantExtrait: 0, count: 0 };
     filteredNatureBudget[p.natureBudget].cp += p.cp || 0;
     filteredNatureBudget[p.natureBudget].ce += p.ce || 0;
     filteredNatureBudget[p.natureBudget].estimation += p.estimationAdmin || 0;
     filteredNatureBudget[p.natureBudget].engagement += p.montantEngagement || 0;
+    filteredNatureBudget[p.natureBudget].montantExtrait += p.montantExtrait || 0;
     filteredNatureBudget[p.natureBudget].count += 1;
   });
-  const filteredTypeBudget: Record<string, { cp: number; ce: number; estimation: number; engagement: number; count: number }> = {};
+  const filteredTypeBudget: Record<string, { cp: number; ce: number; estimation: number; engagement: number; montantExtrait: number; count: number }> = {};
   filtered.forEach(p => {
-    if (!filteredTypeBudget[p.typeBudget]) filteredTypeBudget[p.typeBudget] = { cp: 0, ce: 0, estimation: 0, engagement: 0, count: 0 };
+    if (!filteredTypeBudget[p.typeBudget]) filteredTypeBudget[p.typeBudget] = { cp: 0, ce: 0, estimation: 0, engagement: 0, montantExtrait: 0, count: 0 };
     filteredTypeBudget[p.typeBudget].cp += p.cp || 0;
     filteredTypeBudget[p.typeBudget].ce += p.ce || 0;
     filteredTypeBudget[p.typeBudget].estimation += p.estimationAdmin || 0;
     filteredTypeBudget[p.typeBudget].engagement += p.montantEngagement || 0;
+    filteredTypeBudget[p.typeBudget].montantExtrait += p.montantExtrait || 0;
     filteredTypeBudget[p.typeBudget].count += 1;
   });
-  const filteredSourceBudget: Record<string, { cp: number; ce: number; estimation: number; engagement: number; count: number }> = {};
+  const filteredSourceBudget: Record<string, { cp: number; ce: number; estimation: number; engagement: number; montantExtrait: number; count: number }> = {};
   filtered.forEach(p => {
     const src = p.sourceFinancement || 'Non spécifié';
-    if (!filteredSourceBudget[src]) filteredSourceBudget[src] = { cp: 0, ce: 0, estimation: 0, engagement: 0, count: 0 };
+    if (!filteredSourceBudget[src]) filteredSourceBudget[src] = { cp: 0, ce: 0, estimation: 0, engagement: 0, montantExtrait: 0, count: 0 };
     filteredSourceBudget[src].cp += p.cp || 0;
     filteredSourceBudget[src].ce += p.ce || 0;
     filteredSourceBudget[src].estimation += p.estimationAdmin || 0;
     filteredSourceBudget[src].engagement += p.montantEngagement || 0;
+    filteredSourceBudget[src].montantExtrait += p.montantExtrait || 0;
     filteredSourceBudget[src].count += 1;
   });
-  const filteredProjetBudget: Record<string, { cp: number; ce: number; estimation: number; engagement: number; count: number }> = {};
+  const filteredProjetBudget: Record<string, { cp: number; ce: number; estimation: number; engagement: number; montantExtrait: number; count: number }> = {};
   filtered.forEach(p => {
     const proj = p.projet || 'Non spécifié';
-    if (!filteredProjetBudget[proj]) filteredProjetBudget[proj] = { cp: 0, ce: 0, estimation: 0, engagement: 0, count: 0 };
+    if (!filteredProjetBudget[proj]) filteredProjetBudget[proj] = { cp: 0, ce: 0, estimation: 0, engagement: 0, montantExtrait: 0, count: 0 };
     filteredProjetBudget[proj].cp += p.cp || 0;
     filteredProjetBudget[proj].ce += p.ce || 0;
     filteredProjetBudget[proj].estimation += p.estimationAdmin || 0;
     filteredProjetBudget[proj].engagement += p.montantEngagement || 0;
+    filteredProjetBudget[proj].montantExtrait += p.montantExtrait || 0;
     filteredProjetBudget[proj].count += 1;
   });
   const filteredMonthlyTimeline: Record<string, { count: number; estimation: number; engagement: number }> = {};
@@ -3426,6 +3432,7 @@ export default function Dashboard() {
                             <th className="px-4 py-2.5 text-right font-semibold text-slate-600">CE</th>
                             <th className="px-4 py-2.5 text-right font-semibold text-slate-600">Estimation</th>
                             <th className="px-4 py-2.5 text-right font-semibold text-slate-600">Engagement</th>
+                            <th className="px-4 py-2.5 text-right font-semibold text-slate-600">Montant extrait</th>
                             <th className="px-4 py-2.5 text-right font-semibold text-slate-600">Taux Eng.</th>
                           </tr>
                         </thead>
@@ -3442,6 +3449,7 @@ export default function Dashboard() {
                             const eCE = eProjects.reduce((s,p) => s + (p.ce||0), 0);
                             const eEstim = eProjects.reduce((s,p) => s + (p.estimationAdmin||0), 0);
                             const eEng = eProjects.reduce((s,p) => s + (p.montantEngagement||0), 0);
+                            const eExtrait = eProjects.reduce((s,p) => s + (p.montantExtrait||0), 0);
                             const eTaux = eEstim > 0 ? Math.round(eEng / eEstim * 100) : 0;
                             return (
                               <tr key={entity} className="border-b border-slate-50 hover:bg-slate-50/50 transition-colors">
@@ -3471,6 +3479,7 @@ export default function Dashboard() {
                                 <td className="px-4 py-2.5 text-right font-medium text-cyan-600">{fmtNum(eCE)}</td>
                                 <td className="px-4 py-2.5 text-right font-medium text-amber-600">{fmtNum(eEstim)}</td>
                                 <td className="px-4 py-2.5 text-right font-medium text-green-600">{fmtNum(eEng)}</td>
+                                <td className="px-4 py-2.5 text-right font-semibold text-amber-700">{fmtNum(eExtrait)}</td>
                                 <td className="px-4 py-2.5 text-right">
                                   <div className="flex items-center justify-end gap-1.5">
                                     <div className="w-14 h-1.5 bg-slate-200 rounded-full overflow-hidden">
@@ -3720,6 +3729,7 @@ export default function Dashboard() {
                             <th className="px-4 py-2.5 text-center font-semibold text-slate-600">Nb Projets</th>
                             <th className="px-4 py-2.5 text-right font-semibold text-slate-600">Estimation (MDH)</th>
                             <th className="px-4 py-2.5 text-right font-semibold text-slate-600">Engagement (MDH)</th>
+                            <th className="px-4 py-2.5 text-right font-semibold text-slate-600">Montant extrait (DH)</th>
                             <th className="px-4 py-2.5 text-center font-semibold text-slate-600">Taux Engagement</th>
                           </tr>
                         </thead>
@@ -3741,6 +3751,7 @@ export default function Dashboard() {
                                   <td className="px-4 py-2.5 text-center font-semibold text-slate-800">{d.count}</td>
                                   <td className="px-4 py-2.5 text-right font-medium text-blue-600">{fmtNum(d.estimation)}</td>
                                   <td className="px-4 py-2.5 text-right font-medium text-green-600">{fmtNum(d.engagement)}</td>
+                                  <td className="px-4 py-2.5 text-right font-semibold text-amber-700">{fmtNum(d.montantExtrait)}</td>
                                   <td className="px-4 py-2.5">
                                     <div className="flex items-center gap-2">
                                       <div className="flex-1 h-2 bg-slate-100 rounded-full overflow-hidden">
@@ -3865,6 +3876,7 @@ export default function Dashboard() {
                             <th className="px-4 py-2.5 text-center font-semibold text-slate-600">Nb Projets</th>
                             <th className="px-4 py-2.5 text-right font-semibold text-slate-600">Estimation (MDH)</th>
                             <th className="px-4 py-2.5 text-right font-semibold text-slate-600">Engagement (MDH)</th>
+                            <th className="px-4 py-2.5 text-right font-semibold text-slate-600">Montant extrait (DH)</th>
                             <th className="px-4 py-2.5 text-center font-semibold text-slate-600">Taux Engag.</th>
                             <th className="px-4 py-2.5 w-[140px] font-semibold text-slate-600 text-center">Répartition</th>
                           </tr>
@@ -3887,6 +3899,7 @@ export default function Dashboard() {
                                 <td className="px-4 py-2.5 text-center font-semibold text-slate-800">{count}</td>
                                 <td className="px-4 py-2.5 text-right font-medium text-blue-600">{fmtNum(est)}</td>
                                 <td className="px-4 py-2.5 text-right font-medium text-green-600">{fmtNum(eng)}</td>
+                                <td className="px-4 py-2.5 text-right font-semibold text-amber-700">{fmtNum(filteredStatusBudget[s]?.montantExtrait || 0)}</td>
                                 <td className="px-4 py-2.5 text-center">
                                   <span className={`font-bold ${sRate >= 50 ? 'text-green-600' : sRate >= 25 ? 'text-amber-600' : 'text-red-600'}`}>{sRate}%</span>
                                 </td>
@@ -4450,6 +4463,7 @@ export default function Dashboard() {
                             <th className="px-4 py-2.5 text-center font-semibold text-slate-600">Nb AO</th>
                             <th className="px-4 py-2.5 text-right font-semibold text-slate-600">Estimation (MDH)</th>
                             <th className="px-4 py-2.5 text-right font-semibold text-slate-600">Engagement (MDH)</th>
+                            <th className="px-4 py-2.5 text-right font-semibold text-slate-600">Montant extrait (DH)</th>
                             <th className="px-4 py-2.5 w-[140px] font-semibold text-slate-600 text-center">Activité</th>
                           </tr>
                         </thead>
@@ -4465,6 +4479,7 @@ export default function Dashboard() {
                                 <td className="px-4 py-2.5 text-center font-bold text-slate-800">{d.count}</td>
                                 <td className="px-4 py-2.5 text-right font-medium text-blue-600">{fmtNum(d.estimation)}</td>
                                 <td className="px-4 py-2.5 text-right font-medium text-green-600">{fmtNum(d.engagement)}</td>
+                                  <td className="px-4 py-2.5 text-right font-semibold text-amber-700">{fmtNum(d.montantExtrait)}</td>
                                 <td className="px-4 py-2.5">
                                   <div className="flex items-center gap-2">
                                     <div className="flex-1 h-2 bg-slate-100 rounded-full overflow-hidden">

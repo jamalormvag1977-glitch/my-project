@@ -1499,7 +1499,7 @@ export default function Dashboard() {
                                   <th className="px-3 py-2 text-left">Attributaire</th>
                                   <th className="px-3 py-2 text-right">CP</th>
                                   <th className="px-3 py-2 text-right">CE</th>
-                                  <th className="px-3 py-2 text-right">Estimation</th>
+                                  <th className="px-3 py-2 text-right">Estimation</th><th className="px-3 py-2 text-right">Montant extrait</th>
                                   <th className="px-3 py-2 text-center">Ouv. Plis</th>
                                   <th className="px-3 py-2 text-center">Jugement</th>
                                   <th className="px-3 py-2 text-center">Engagé le</th>
@@ -1518,7 +1518,7 @@ export default function Dashboard() {
                                     <td className="px-3 py-2 text-left text-[10px] font-medium text-emerald-700 min-w-[150px]">{p.attributaire || '—'}</td>
                                     <td className="px-3 py-2 text-right text-slate-700">{p.cp ? fmtM(p.cp) : '—'}</td>
                                     <td className="px-3 py-2 text-right text-slate-700">{p.ce ? fmtM(p.ce) : '—'}</td>
-                                    <td className="px-3 py-2 text-right text-blue-700">{p.estimationAdmin ? fmtM(p.estimationAdmin) : '—'}</td>
+                                    <td className="px-3 py-2 text-right text-blue-700">{p.estimationAdmin ? fmtM(p.estimationAdmin) : '—'}</td><td className="px-3 py-2 text-right font-semibold text-amber-700">{p.montantExtrait ? fmtM(p.montantExtrait) : '—'}</td>
                                     <td className="px-3 py-2 text-center font-mono text-[10px] text-slate-600">{p.dateOuverture || '—'}</td>
                                     <td className="px-3 py-2 text-center font-mono text-[10px] text-slate-600">{p.dateJugement || '—'}</td>
                                     <td className="px-3 py-2 text-center font-mono text-[10px] text-slate-600">{p.dateEngagement || '—'}</td>
@@ -1641,7 +1641,7 @@ export default function Dashboard() {
                                 <th className="px-3 py-2 text-left">Attributaire</th>
                                 <th className="px-3 py-2 text-right">CP</th>
                                 <th className="px-3 py-2 text-right">CE</th>
-                                <th className="px-3 py-2 text-right">Estimation</th>
+                                <th className="px-3 py-2 text-right">Estimation</th><th className="px-3 py-2 text-right">Montant extrait</th>
                                 <th className="px-3 py-2 text-center">Ouv. Plis</th>
                                 <th className="px-3 py-2 text-center">Jugement</th>
                                 <th className="px-3 py-2 text-center">Engagé le</th>
@@ -1660,7 +1660,7 @@ export default function Dashboard() {
                                   <td className="px-3 py-2 text-left text-[10px] font-medium text-emerald-700 min-w-[150px]">{p.attributaire || '—'}</td>
                                   <td className="px-3 py-2 text-right text-slate-700">{p.cp ? fmtM(p.cp) : '—'}</td>
                                   <td className="px-3 py-2 text-right text-slate-700">{p.ce ? fmtM(p.ce) : '—'}</td>
-                                  <td className="px-3 py-2 text-right text-blue-700">{p.estimationAdmin ? fmtM(p.estimationAdmin) : '—'}</td>
+                                  <td className="px-3 py-2 text-right text-blue-700">{p.estimationAdmin ? fmtM(p.estimationAdmin) : '—'}</td><td className="px-3 py-2 text-right font-semibold text-amber-700">{p.montantExtrait ? fmtM(p.montantExtrait) : '—'}</td>
                                   <td className="px-3 py-2 text-center font-mono text-[10px] text-slate-600">{p.dateOuverture || '—'}</td>
                                   <td className="px-3 py-2 text-center font-mono text-[10px] text-slate-600">{p.dateJugement || '—'}</td>
                                   <td className="px-3 py-2 text-center font-mono text-[10px] text-slate-600">{p.dateEngagement || '—'}</td>
@@ -1795,7 +1795,7 @@ export default function Dashboard() {
                         <div className="overflow-x-auto">
                           <table className="w-full text-xs">
                             <thead><tr className="bg-slate-50 border-b border-slate-100 text-[9px] text-slate-500 uppercase tracking-wider">
-                              <th className="px-3 py-2 text-center w-12">N° AO</th><th className="px-3 py-2 text-left">Objet</th><th className="px-3 py-2 text-left">Statut</th><th className="px-3 py-2 text-left">Attributaire</th><th className="px-3 py-2 text-right">CP</th><th className="px-3 py-2 text-right">CE</th><th className="px-3 py-2 text-right">Estimation</th><th className="px-3 py-2 text-center">Ouv. Plis</th><th className="px-3 py-2 text-center">Jugement</th><th className="px-3 py-2 text-center">Engagé le</th><th className="px-3 py-2 text-center">N° Marché</th><th className="px-3 py-2 text-right">Eng. Total</th><th className="px-3 py-2 text-right">Eng. CP</th><th className="px-3 py-2 text-right">Eng. CE</th>
+                              <th className="px-3 py-2 text-center w-12">N° AO</th><th className="px-3 py-2 text-left">Objet</th><th className="px-3 py-2 text-left">Statut</th><th className="px-3 py-2 text-left">Attributaire</th><th className="px-3 py-2 text-right">CP</th><th className="px-3 py-2 text-right">CE</th><th className="px-3 py-2 text-right">Estimation</th><th className="px-3 py-2 text-right">Montant extrait</th><th className="px-3 py-2 text-center">Ouv. Plis</th><th className="px-3 py-2 text-center">Jugement</th><th className="px-3 py-2 text-center">Engagé le</th><th className="px-3 py-2 text-center">N° Marché</th><th className="px-3 py-2 text-right">Eng. Total</th><th className="px-3 py-2 text-right">Eng. CP</th><th className="px-3 py-2 text-right">Eng. CE</th>
                             </tr></thead>
                             <tbody>
                               {projectsList.map(p => (
@@ -1806,7 +1806,7 @@ export default function Dashboard() {
                                   <td className="px-3 py-2 text-left text-[10px] font-medium text-emerald-700">{p.attributaire || '—'}</td>
                                   <td className="px-3 py-2 text-right text-slate-700">{p.cp ? fmtM(p.cp) : '—'}</td>
                                   <td className="px-3 py-2 text-right text-slate-700">{p.ce ? fmtM(p.ce) : '—'}</td>
-                                  <td className="px-3 py-2 text-right text-blue-700">{p.estimationAdmin ? fmtM(p.estimationAdmin) : '—'}</td>
+                                  <td className="px-3 py-2 text-right text-blue-700">{p.estimationAdmin ? fmtM(p.estimationAdmin) : '—'}</td><td className="px-3 py-2 text-right font-semibold text-amber-700">{p.montantExtrait ? fmtM(p.montantExtrait) : '—'}</td>
                                   <td className="px-3 py-2 text-center font-mono text-[10px] text-slate-600">{p.dateOuverture || '—'}</td>
                                   <td className="px-3 py-2 text-center font-mono text-[10px] text-slate-600">{p.dateJugement || '—'}</td>
                                   <td className="px-3 py-2 text-center font-mono text-[10px] text-slate-600">{p.dateEngagement || '—'}</td>
@@ -4335,6 +4335,7 @@ export default function Dashboard() {
                             <td className="px-3 py-2.5 text-right text-slate-700">{fmtNum(filteredKpis.totalCE)}</td>
                             <td className="px-3 py-2.5 text-right text-blue-700">{fmtNum(filteredKpis.totalEstimation)}</td>
                             <td className="px-3 py-2.5 text-right text-green-700">{fmtNum(filteredKpis.totalEngagement)}</td>
+                      <td className="px-3 py-2.5 text-right text-amber-700">{fmtNum(filteredKpis.totalMontantExtrait)}</td>
                             <td className="px-3 py-2.5 text-center">
                               <span className={`font-bold text-[10px] ${engRate >= 50 ? 'text-green-600' : engRate >= 25 ? 'text-amber-600' : 'text-red-600'}`}>{engRate}%</span>
                             </td>
@@ -5245,7 +5246,7 @@ export default function Dashboard() {
               textColor: 'text-amber-700',
               headerBg: 'bg-amber-500',
               items: filtered.filter(p => p.situationAvancement === 'Jugé' && (!p.montantEngagement || p.montantEngagement === 0)),
-              columns: ['N° AO', 'Entité', 'Objet', 'CP', 'CE', 'Estimation', 'Ouverture Plis', 'Date Jugement'] as const,
+              columns: ['N° AO', 'Entité', 'Objet', 'CP', 'CE', 'Estimation', 'Montant extrait', 'Ouverture Plis', 'Date Jugement'] as const,
               getCellValue: (p: PPMProject, col: string) => {
                 if (col === 'N° AO') return p.numAO || '—';
                 if (col === 'Entité') return p.entite;
@@ -5253,6 +5254,7 @@ export default function Dashboard() {
                 if (col === 'CP') return fmtNum(p.cp || 0);
                 if (col === 'CE') return fmtNum(p.ce || 0);
                 if (col === 'Estimation') return fmtMDH(p.estimationAdmin || 0);
+                if (col === 'Montant extrait') return fmtM(p.montantExtrait || 0);
                 if (col === 'Ouverture Plis') return isValidDate(p.dateOuverture) ? p.dateOuverture : '—';
                 if (col === 'Date Jugement') return isValidDate(p.dateJugement) ? p.dateJugement : '—';
                 return '';
@@ -5268,7 +5270,7 @@ export default function Dashboard() {
               textColor: 'text-cyan-700',
               headerBg: 'bg-cyan-500',
               items: filtered.filter(p => p.situationAvancement === 'DAO Envoyé au CE'),
-              columns: ['N° AO', 'Entité', 'Objet', 'CP', 'CE', 'Estimation', 'Ouverture Plis', 'Date Jugement'] as const,
+              columns: ['N° AO', 'Entité', 'Objet', 'CP', 'CE', 'Estimation', 'Montant extrait', 'Ouverture Plis', 'Date Jugement'] as const,
               getCellValue: (p: PPMProject, col: string) => {
                 if (col === 'N° AO') return p.numAO || '—';
                 if (col === 'Entité') return p.entite;
@@ -5276,6 +5278,7 @@ export default function Dashboard() {
                 if (col === 'CP') return fmtNum(p.cp || 0);
                 if (col === 'CE') return fmtNum(p.ce || 0);
                 if (col === 'Estimation') return fmtMDH(p.estimationAdmin || 0);
+                if (col === 'Montant extrait') return fmtM(p.montantExtrait || 0);
                 if (col === 'Ouverture Plis') return isValidDate(p.dateOuverture) ? p.dateOuverture : '—';
                 if (col === 'Date Jugement') return isValidDate(p.dateJugement) ? p.dateJugement : '—';
                 return '';
@@ -5291,7 +5294,7 @@ export default function Dashboard() {
               textColor: 'text-slate-700',
               headerBg: 'bg-slate-500',
               items: filtered.filter(p => p.situationAvancement === 'A programmer'),
-              columns: ['N° AO', 'Entité', 'Objet', 'CP', 'CE', 'Estimation', 'Ouverture Plis', 'Date Jugement'] as const,
+              columns: ['N° AO', 'Entité', 'Objet', 'CP', 'CE', 'Estimation', 'Montant extrait', 'Ouverture Plis', 'Date Jugement'] as const,
               getCellValue: (p: PPMProject, col: string) => {
                 if (col === 'N° AO') return p.numAO || '—';
                 if (col === 'Entité') return p.entite;
@@ -5299,6 +5302,7 @@ export default function Dashboard() {
                 if (col === 'CP') return fmtNum(p.cp || 0);
                 if (col === 'CE') return fmtNum(p.ce || 0);
                 if (col === 'Estimation') return fmtMDH(p.estimationAdmin || 0);
+                if (col === 'Montant extrait') return fmtM(p.montantExtrait || 0);
                 if (col === 'Ouverture Plis') return isValidDate(p.dateOuverture) ? p.dateOuverture : '—';
                 if (col === 'Date Jugement') return isValidDate(p.dateJugement) ? p.dateJugement : '—';
                 return '';
@@ -5443,7 +5447,7 @@ export default function Dashboard() {
                             {cat.items.map((p, i) => (
                               <tr key={p.id || i} className="hover:bg-white/60 transition-colors">
                                 {cat.columns.map(col => (
-                                  <td key={col} className={`px-4 py-2 ${col === 'Objet' ? 'font-medium text-slate-800 max-w-[400px]' : col === 'N° AO' ? 'font-mono text-slate-600 whitespace-nowrap' : col === 'Estimation' ? 'font-semibold text-blue-700 whitespace-nowrap' : (col === 'CP' || col === 'CE') ? 'font-medium text-slate-700 whitespace-nowrap' : 'text-slate-600 whitespace-nowrap'}`}>
+                                  <td key={col} className={`px-4 py-2 ${col === 'Objet' ? 'font-medium text-slate-800 max-w-[400px]' : col === 'N° AO' ? 'font-mono text-slate-600 whitespace-nowrap' : col === 'Estimation' ? 'font-semibold text-blue-700 whitespace-nowrap' : col === 'Montant extrait' ? 'font-semibold text-amber-700 whitespace-nowrap' : (col === 'CP' || col === 'CE') ? 'font-medium text-slate-700 whitespace-nowrap' : 'text-slate-600 whitespace-nowrap'}`}>
                                     {cat.getCellValue(p, col)}
                                   </td>
                                 ))}
@@ -6033,6 +6037,7 @@ export default function Dashboard() {
                       <th className="px-3 py-2.5 text-right">Eng. CP (MDH)</th>
                       <th className="px-3 py-2.5 text-right">Eng. CE (MDH)</th>
                       <th className="px-3 py-2.5 text-right">Eng. Total (MDH)</th>
+                      <th className="px-3 py-2.5 text-right">Montant extrait (DH)</th>
                       <th className="px-3 py-2.5 text-center">Taux</th>
                       <th className="px-3 py-2.5 text-center">Taux Eng. CP (%)</th>
                       <th className="px-3 py-2.5 text-center">Taux Eng. CE (%)</th>
@@ -6079,6 +6084,7 @@ export default function Dashboard() {
                           <td className="px-3 py-2.5 text-right text-violet-600">{fmtNum(engCP)}</td>
                           <td className="px-3 py-2.5 text-right text-teal-600">{fmtNum(engCE)}</td>
                           <td className="px-3 py-2.5 text-right text-green-600 font-semibold">{fmtNum(engTotal)}</td>
+                          <td className="px-3 py-2.5 text-right text-amber-700 font-semibold">{fmtNum(rowProjects.reduce((sum, p) => sum + (p.montantExtrait || 0), 0))}</td>
                           <td className="px-3 py-2.5">
                             <div className="flex items-center gap-2">
                               <div className="flex-1 h-2 bg-slate-100 rounded-full overflow-hidden">
@@ -6111,6 +6117,7 @@ export default function Dashboard() {
                       <td className="px-3 py-2.5 text-right text-violet-700">{fmtNum(filteredKpis.totalEngagementCP)}</td>
                       <td className="px-3 py-2.5 text-right text-teal-700">{fmtNum(filteredKpis.totalEngagementCE)}</td>
                       <td className="px-3 py-2.5 text-right text-green-700">{fmtNum(filteredKpis.totalEngagement)}</td>
+                      <td className="px-3 py-2.5 text-right text-amber-700">{fmtNum(filteredKpis.totalMontantExtrait)}</td>
                       <td className="px-3 py-2.5">
                         <div className="flex items-center gap-2">
                           <div className="flex-1 h-2 bg-slate-100 rounded-full overflow-hidden">
@@ -6301,6 +6308,7 @@ export default function Dashboard() {
                       <th className="px-3 py-2.5 text-right">Eng. CP (MDH)</th>
                       <th className="px-3 py-2.5 text-right">Eng. CE (MDH)</th>
                       <th className="px-3 py-2.5 text-right">Eng. Total (MDH)</th>
+                      <th className="px-3 py-2.5 text-right">Montant extrait (DH)</th>
                       <th className="px-3 py-2.5 text-center">Taux</th>
                       <th className="px-3 py-2.5 text-center">Taux Eng. CP (%)</th>
                       <th className="px-3 py-2.5 text-center">Taux Eng. CE (%)</th>
@@ -6323,6 +6331,7 @@ export default function Dashboard() {
                           <td className="px-3 py-2.5 text-right text-violet-600">{fmtNum(ind.engCP)}</td>
                           <td className="px-3 py-2.5 text-right text-teal-600">{fmtNum(ind.engCE)}</td>
                           <td className="px-3 py-2.5 text-right text-green-600 font-semibold">{fmtNum(engTotal)}</td>
+                          <td className="px-3 py-2.5 text-right text-amber-700 font-semibold">{fmtNum(rowProjects.reduce((sum, p) => sum + (p.montantExtrait || 0), 0))}</td>
                           <td className="px-3 py-2.5">
                             <div className="flex items-center gap-2">
                               <div className="flex-1 h-2 bg-slate-100 rounded-full overflow-hidden">
@@ -6348,6 +6357,7 @@ export default function Dashboard() {
                       <td className="px-3 py-2.5 text-right text-violet-700">{fmtNum(filteredKpis.totalEngagementCP)}</td>
                       <td className="px-3 py-2.5 text-right text-teal-700">{fmtNum(filteredKpis.totalEngagementCE)}</td>
                       <td className="px-3 py-2.5 text-right text-green-700">{fmtNum(filteredKpis.totalEngagement)}</td>
+                      <td className="px-3 py-2.5 text-right text-amber-700">{fmtNum(filteredKpis.totalMontantExtrait)}</td>
                       <td className="px-3 py-2.5">
                         <div className="flex items-center gap-2">
                           <div className="flex-1 h-2 bg-slate-100 rounded-full overflow-hidden">
@@ -6387,6 +6397,7 @@ export default function Dashboard() {
                       <th className="px-3 py-2.5 text-right">Eng. CP (MDH)</th>
                       <th className="px-3 py-2.5 text-right">Eng. CE (MDH)</th>
                       <th className="px-3 py-2.5 text-right">Eng. Total (MDH)</th>
+                      <th className="px-3 py-2.5 text-right">Montant extrait (DH)</th>
                       <th className="px-3 py-2.5 text-center">Taux</th>
                       <th className="px-3 py-2.5 text-center">Taux Eng. CP (%)</th>
                       <th className="px-3 py-2.5 text-center">Taux Eng. CE (%)</th>
@@ -6409,6 +6420,7 @@ export default function Dashboard() {
                           <td className="px-3 py-2.5 text-right text-violet-600">{fmtNum(ind.engCP)}</td>
                           <td className="px-3 py-2.5 text-right text-teal-600">{fmtNum(ind.engCE)}</td>
                           <td className="px-3 py-2.5 text-right text-green-600 font-semibold">{fmtNum(engTotal)}</td>
+                          <td className="px-3 py-2.5 text-right text-amber-700 font-semibold">{fmtNum(rowProjects.reduce((sum, p) => sum + (p.montantExtrait || 0), 0))}</td>
                           <td className="px-3 py-2.5">
                             <div className="flex items-center gap-2">
                               <div className="flex-1 h-2 bg-slate-100 rounded-full overflow-hidden">
@@ -6434,6 +6446,7 @@ export default function Dashboard() {
                       <td className="px-3 py-2.5 text-right text-violet-700">{fmtNum(filteredKpis.totalEngagementCP)}</td>
                       <td className="px-3 py-2.5 text-right text-teal-700">{fmtNum(filteredKpis.totalEngagementCE)}</td>
                       <td className="px-3 py-2.5 text-right text-green-700">{fmtNum(filteredKpis.totalEngagement)}</td>
+                      <td className="px-3 py-2.5 text-right text-amber-700">{fmtNum(filteredKpis.totalMontantExtrait)}</td>
                       <td className="px-3 py-2.5">
                         <div className="flex items-center gap-2">
                           <div className="flex-1 h-2 bg-slate-100 rounded-full overflow-hidden">
@@ -6473,6 +6486,7 @@ export default function Dashboard() {
                       <th className="px-3 py-2.5 text-right">Eng. CP (MDH)</th>
                       <th className="px-3 py-2.5 text-right">Eng. CE (MDH)</th>
                       <th className="px-3 py-2.5 text-right">Eng. Total (MDH)</th>
+                      <th className="px-3 py-2.5 text-right">Montant extrait (DH)</th>
                       <th className="px-3 py-2.5 text-center">Taux</th>
                       <th className="px-3 py-2.5 text-center">Taux Eng. CP (%)</th>
                       <th className="px-3 py-2.5 text-center">Taux Eng. CE (%)</th>
@@ -6500,6 +6514,7 @@ export default function Dashboard() {
                           <td className="px-3 py-2.5 text-right text-violet-600">{fmtNum(ind.engCP)}</td>
                           <td className="px-3 py-2.5 text-right text-teal-600">{fmtNum(ind.engCE)}</td>
                           <td className="px-3 py-2.5 text-right text-green-600 font-semibold">{fmtNum(engTotal)}</td>
+                          <td className="px-3 py-2.5 text-right text-amber-700 font-semibold">{fmtNum(rowProjects.reduce((sum, p) => sum + (p.montantExtrait || 0), 0))}</td>
                           <td className="px-3 py-2.5">
                             <div className="flex items-center gap-2">
                               <div className="flex-1 h-2 bg-slate-100 rounded-full overflow-hidden">
@@ -6525,6 +6540,7 @@ export default function Dashboard() {
                       <td className="px-3 py-2.5 text-right text-violet-700">{fmtNum(filteredKpis.totalEngagementCP)}</td>
                       <td className="px-3 py-2.5 text-right text-teal-700">{fmtNum(filteredKpis.totalEngagementCE)}</td>
                       <td className="px-3 py-2.5 text-right text-green-700">{fmtNum(filteredKpis.totalEngagement)}</td>
+                      <td className="px-3 py-2.5 text-right text-amber-700">{fmtNum(filteredKpis.totalMontantExtrait)}</td>
                       <td className="px-3 py-2.5">
                         <div className="flex items-center gap-2">
                           <div className="flex-1 h-2 bg-slate-100 rounded-full overflow-hidden">
@@ -6564,6 +6580,7 @@ export default function Dashboard() {
                       <th className="px-3 py-2.5 text-right">Eng. CP (MDH)</th>
                       <th className="px-3 py-2.5 text-right">Eng. CE (MDH)</th>
                       <th className="px-3 py-2.5 text-right">Eng. Total (MDH)</th>
+                      <th className="px-3 py-2.5 text-right">Montant extrait (DH)</th>
                       <th className="px-3 py-2.5 text-center">Taux</th>
                       <th className="px-3 py-2.5 text-center">Taux Eng. CP (%)</th>
                       <th className="px-3 py-2.5 text-center">Taux Eng. CE (%)</th>
@@ -6591,6 +6608,7 @@ export default function Dashboard() {
                           <td className="px-3 py-2.5 text-right text-violet-600">{fmtNum(ind.engCP)}</td>
                           <td className="px-3 py-2.5 text-right text-teal-600">{fmtNum(ind.engCE)}</td>
                           <td className="px-3 py-2.5 text-right text-green-600 font-semibold">{fmtNum(engTotal)}</td>
+                          <td className="px-3 py-2.5 text-right text-amber-700 font-semibold">{fmtNum(rowProjects.reduce((sum, p) => sum + (p.montantExtrait || 0), 0))}</td>
                           <td className="px-3 py-2.5">
                             <div className="flex items-center gap-2">
                               <div className="flex-1 h-2 bg-slate-100 rounded-full overflow-hidden">
@@ -6616,6 +6634,7 @@ export default function Dashboard() {
                       <td className="px-3 py-2.5 text-right text-violet-700">{fmtNum(filteredKpis.totalEngagementCP)}</td>
                       <td className="px-3 py-2.5 text-right text-teal-700">{fmtNum(filteredKpis.totalEngagementCE)}</td>
                       <td className="px-3 py-2.5 text-right text-green-700">{fmtNum(filteredKpis.totalEngagement)}</td>
+                      <td className="px-3 py-2.5 text-right text-amber-700">{fmtNum(filteredKpis.totalMontantExtrait)}</td>
                       <td className="px-3 py-2.5">
                         <div className="flex items-center gap-2">
                           <div className="flex-1 h-2 bg-slate-100 rounded-full overflow-hidden">

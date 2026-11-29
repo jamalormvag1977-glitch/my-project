@@ -3109,23 +3109,26 @@ export default function Dashboard() {
                 const rate = (n: number, d: number) => d > 0 ? Math.round(n / d * 100) : 0;
                 const topEntities = Object.entries(filtered.reduce((acc, p) => {
                   const key = p.entite || 'Non renseignée';
-                  if (!acc[key]) acc[key] = { count: 0, engagement: 0 };
+                  if (!acc[key]) acc[key] = { count: 0, engagement: 0, montantExtrait: 0 };
                   acc[key].count += 1;
                   acc[key].engagement += p.montantEngagement || 0;
+                  acc[key].montantExtrait += p.montantExtrait || 0;
                   return acc;
                 }, {} as Record<string, {count:number; engagement:number}>)).sort((a,b) => b[1].engagement - a[1].engagement).slice(0,4);
                 const topWinners = Object.entries(filtered.reduce((acc, p) => {
                   const name = p.attributaire?.trim();
                   if (!name) return acc;
-                  if (!acc[name]) acc[name] = { count: 0, amount: 0 };
+                  if (!acc[name]) acc[name] = { count: 0, amount: 0, montantExtrait: 0 };
                   acc[name].count += 1;
-                  acc[name].amount += p.montantEngagement || p.montantExtrait || 0;
+                  acc[name].amount += p.montantEngagement || 0;
+                  acc[name].montantExtrait += p.montantExtrait || 0;
                   return acc;
                 }, {} as Record<string, {count:number; amount:number}>)).sort((a,b) => b[1].amount - a[1].amount).slice(0,5);
                 const financial = [
                   {label:'Budget CP + CE', value:filteredKpis.totalBudget, color:'#1d4ed8'},
                   {label:'Estimation administrative', value:filteredKpis.totalEstimation, color:'#b45309'},
                   {label:'Engagements', value:filteredKpis.totalEngagement, color:'#15803d'},
+                  {label:'Montant extrait', value:filteredKpis.totalMontantExtrait, color:'#b45309'},
                 ];
                 const pipeline = [
                   {label:'Engagés', value:engaged, color:'#16a34a'},
@@ -3198,14 +3201,14 @@ export default function Dashboard() {
                     <div className="grid grid-cols-2 gap-3">
                       <div className="rounded-lg border border-slate-200 p-3">
                         <div className="text-[10px] font-bold uppercase tracking-wide text-slate-700 mb-2">Entités – principaux engagements</div>
-                        <table className="w-full text-[9px]"><thead><tr className="text-slate-400 border-b"><th className="text-left py-1">Entité</th><th className="text-center">AO</th><th className="text-right">Engagement</th></tr></thead>
-                          <tbody>{topEntities.length ? topEntities.map(([name,v]) => <tr key={name} className="border-b border-slate-50"><td className="py-1 font-medium">{name}</td><td className="text-center">{v.count}</td><td className="text-right font-semibold text-green-700">{fmtMDH(v.engagement)}</td></tr>) : <tr><td colSpan={3} className="py-2 text-slate-400">Aucune donnée</td></tr>}</tbody>
+                        <table className="w-full text-[9px]"><thead><tr className="text-slate-400 border-b"><th className="text-left py-1">Entité</th><th className="text-center">AO</th><th className="text-right">Engagement</th><th className="text-right">Montant extrait</th></tr></thead>
+                          <tbody>{topEntities.length ? topEntities.map(([name,v]) => <tr key={name} className="border-b border-slate-50"><td className="py-1 font-medium">{name}</td><td className="text-center">{v.count}</td><td className="text-right font-semibold text-green-700">{fmtMDH(v.engagement)}</td><td className="text-right font-semibold text-amber-700">{fmtMDH(v.montantExtrait)}</td></tr>) : <tr><td colSpan={3} className="py-2 text-slate-400">Aucune donnée</td></tr>}</tbody>
                         </table>
                       </div>
                       <div className="rounded-lg border border-slate-200 p-3">
                         <div className="text-[10px] font-bold uppercase tracking-wide text-slate-700 mb-2">Entreprises attributaires – classement par montant</div>
-                        <table className="w-full text-[9px]"><thead><tr className="text-slate-400 border-b"><th className="text-left py-1">Attributaire</th><th className="text-center">AO</th><th className="text-right">Montant</th></tr></thead>
-                          <tbody>{topWinners.length ? topWinners.map(([name,v]) => <tr key={name} className="border-b border-slate-50"><td className="py-1 font-medium max-w-[220px] truncate">{name}</td><td className="text-center">{v.count}</td><td className="text-right font-semibold text-teal-700">{fmtMDH(v.amount)}</td></tr>) : <tr><td colSpan={3} className="py-2 text-slate-400">Aucun attributaire renseigné</td></tr>}</tbody>
+                        <table className="w-full text-[9px]"><thead><tr className="text-slate-400 border-b"><th className="text-left py-1">Attributaire</th><th className="text-center">AO</th><th className="text-right">Engagement</th><th className="text-right">Montant extrait</th></tr></thead>
+                          <tbody>{topWinners.length ? topWinners.map(([name,v]) => <tr key={name} className="border-b border-slate-50"><td className="py-1 font-medium max-w-[220px] truncate">{name}</td><td className="text-center">{v.count}</td><td className="text-right font-semibold text-teal-700">{fmtMDH(v.amount)}</td><td className="text-right font-semibold text-amber-700">{fmtMDH(v.montantExtrait)}</td></tr>) : <tr><td colSpan={3} className="py-2 text-slate-400">Aucun attributaire renseigné</td></tr>}</tbody>
                         </table>
                       </div>
                     </div>

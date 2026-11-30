@@ -1509,7 +1509,7 @@ export default function Dashboard() {
                         </div>
                         <div className="flex items-center gap-2">
                           <Badge className="text-[9px] h-5 border-0 text-white" style={{ backgroundColor: statusColor[status] || '#6b7280' }}>{count}</Badge>
-                          
+                          {isExpanded ? <ChevronUp className="w-4 h-4 text-slate-400" /> : <ChevronDown className="w-4 h-4 text-slate-400" />}
                         </div>
                       </div>
                       {isExpanded && (
@@ -1653,7 +1653,6 @@ export default function Dashboard() {
                       </div>
                       <div className="flex items-center gap-2">
                         <Badge className="text-[9px] h-5 border-0 text-white" style={{ backgroundColor: accentColor }}>{d.count}</Badge>
-                        {isExpanded ? <ChevronUp className="w-4 h-4 text-slate-400" /> : <ChevronDown className="w-4 h-4 text-slate-400" />}
                       </div>
                     </div>
                     <div className="border-t border-slate-100">

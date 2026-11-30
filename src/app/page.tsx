@@ -1509,7 +1509,7 @@ export default function Dashboard() {
                         </div>
                         <div className="flex items-center gap-2">
                           <Badge className="text-[9px] h-5 border-0 text-white" style={{ backgroundColor: statusColor[status] || '#6b7280' }}>{count}</Badge>
-                          {isExpanded ? <ChevronUp className="w-4 h-4 text-slate-400" /> : <ChevronDown className="w-4 h-4 text-slate-400" />}
+                          
                         </div>
                       </div>
                       {isExpanded && (
@@ -1587,6 +1587,9 @@ export default function Dashboard() {
                       <Search className="absolute left-2.5 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-slate-400" />
                       <Input placeholder="Rechercher..." className="pl-8 h-8 text-xs bg-slate-50 border-slate-200 text-slate-800 placeholder:text-slate-400 w-48" value={sidebarSearch} onChange={(e) => setSidebarSearch(e.target.value)} />
                     </div>
+                    <Button variant="outline" size="icon" onClick={() => window.print()} title="Imprimer toutes les entités et tous les AO" aria-label="Imprimer toutes les entités et tous les AO" className="h-8 w-8 border-slate-200 text-slate-700 hover:bg-indigo-50 hover:text-indigo-700">
+                      <Printer className="w-4 h-4" />
+                    </Button>
                   </div>
                 </div>
               </div>
@@ -1636,10 +1639,9 @@ export default function Dashboard() {
                 const entityProjects = filtered.filter(p => p.entite === entity);
                 const accentColor = entityColorMap[entity] || '#3b82f6';
                 const engRate = filteredEntityEngagementRate[entity];
-                const isExpanded = expandedAO === -(entities.indexOf(entity) + 200);
                 return (
                   <div key={entity} className="bg-white rounded-xl shadow-sm border border-slate-100 overflow-hidden" style={{ borderLeftWidth: '4px', borderLeftColor: accentColor }}>
-                    <div className="px-5 py-3 flex items-center justify-between cursor-pointer hover:bg-slate-50/50 transition-colors" onClick={() => setExpandedAO(isExpanded ? null : -(entities.indexOf(entity) + 200))}>
+                    <div className="px-5 py-3 flex items-center justify-between border-b border-slate-100">
                       <div className="flex items-center gap-3">
                         <div className="w-7 h-7 rounded-lg flex items-center justify-center text-white shadow-sm" style={{ backgroundColor: accentColor }}>
                           <Building2 className="w-3.5 h-3.5" />
@@ -1654,8 +1656,7 @@ export default function Dashboard() {
                         {isExpanded ? <ChevronUp className="w-4 h-4 text-slate-400" /> : <ChevronDown className="w-4 h-4 text-slate-400" />}
                       </div>
                     </div>
-                    {isExpanded && (
-                      <div className="border-t border-slate-100">
+                    <div className="border-t border-slate-100">
                         <div className="overflow-x-auto">
                           <table className="w-full text-xs">
                             <thead>
@@ -1699,7 +1700,6 @@ export default function Dashboard() {
                           </table>
                         </div>
                       </div>
-                    )}
                   </div>
                 );
               })}

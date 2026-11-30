@@ -1496,10 +1496,9 @@ export default function Dashboard() {
                   return aOrder - bOrder;
                 }).map(([status, count]) => {
                   const statusProjects = filtered.filter(p => p.situationAvancement === status);
-                  const isExpanded = expandedAO === -(Object.keys(filteredStatusCount).indexOf(status) + 100);
                   return (
                     <div key={status} className="bg-white rounded-xl shadow-sm border border-slate-100 overflow-hidden" style={{ borderLeftWidth: '4px', borderLeftColor: statusColor[status] || '#6b7280' }}>
-                      <div className="px-5 py-3 flex items-center justify-between cursor-pointer hover:bg-slate-50/50 transition-colors" onClick={() => setExpandedAO(isExpanded ? null : -(Object.keys(filteredStatusCount).indexOf(status) + 100))}>
+                      <div className="px-5 py-3 flex items-center justify-between border-b border-slate-100">
                         <div className="flex items-center gap-3">
                           <div className="w-7 h-7 rounded-lg flex items-center justify-center text-white shadow-sm" style={{ backgroundColor: statusColor[status] || '#6b7280' }}>{statusIcon[status]}</div>
                           <div>
@@ -1509,11 +1508,10 @@ export default function Dashboard() {
                         </div>
                         <div className="flex items-center gap-2">
                           <Badge className="text-[9px] h-5 border-0 text-white" style={{ backgroundColor: statusColor[status] || '#6b7280' }}>{count}</Badge>
-                          {isExpanded ? <ChevronUp className="w-4 h-4 text-slate-400" /> : <ChevronDown className="w-4 h-4 text-slate-400" />}
+                          
                         </div>
                       </div>
-                      {isExpanded && (
-                        <div className="border-t border-slate-100">
+                      <div className="border-t border-slate-100">
                           <div className="overflow-x-auto">
                             <table className="w-full text-xs">
                               <thead>
@@ -1557,7 +1555,6 @@ export default function Dashboard() {
                             </table>
                           </div>
                         </div>
-                      )}
                     </div>
                   );
                 })}

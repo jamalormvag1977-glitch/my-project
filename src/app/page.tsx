@@ -1206,6 +1206,22 @@ export default function Dashboard() {
 
   return (
     <div className={`min-h-screen bg-slate-50 transition-opacity duration-500 ${mounted ? 'opacity-100' : 'opacity-0'}`}>
+      {/* Impression commune à toutes les interfaces PPM */}
+      <style>{`
+        @media print {
+          html, body { width: 100% !important; height: auto !important; min-height: 0 !important; margin: 0 !important; padding: 0 !important; }
+          body { overflow: visible !important; background: #fff !important; }
+          aside, .no-print, [class~="print:hidden"] { display: none !important; }
+          main { display: block !important; width: 100% !important; max-width: none !important; height: auto !important; min-height: 0 !important; margin: 0 !important; padding: 0 !important; overflow: visible !important; }
+          main > div, main section, main article { height: auto !important; min-height: 0 !important; max-height: none !important; overflow: visible !important; }
+          [class*="overflow-auto"], [class*="overflow-hidden"], [class*="overflow-x-auto"], [class*="overflow-x-hidden"], [class*="overflow-y-auto"] { overflow: visible !important; max-height: none !important; }
+          [class*="sticky"], [class*="fixed"] { position: static !important; }
+          table { max-width: 100% !important; border-collapse: collapse !important; }
+          thead { display: table-header-group !important; }
+          tr, th, td { break-inside: avoid !important; page-break-inside: avoid !important; }
+          * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+        }
+      `}</style>
       {/* ── Main Layout: Left Sidebar + Content ── */}
       <div className="flex min-h-screen">
         {/* ── Left Black Sidebar ── */}
@@ -1340,6 +1356,9 @@ export default function Dashboard() {
                 <Button variant="outline" size="sm" onClick={exportToExcel} className="text-[10px] h-7 gap-1 rounded-full px-3 border-green-200 text-green-600 hover:bg-green-50">
                   <Download className="w-3 h-3" />
                   Export
+                </Button>
+                <Button variant="outline" size="icon" onClick={() => window.print()} title="Imprimer cette interface" aria-label="Imprimer cette interface" className="h-7 w-7 rounded-full border-slate-200 text-slate-600 hover:bg-indigo-50 hover:text-indigo-700">
+                  <Printer className="w-3.5 h-3.5" />
                 </Button>
                 {/* Role indicator & Logout */}
                 <div className="flex items-center gap-2 ml-2 pl-2 border-l border-gray-700">
